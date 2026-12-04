@@ -1,3 +1,4 @@
+from functools import lru_cache
 from io import BytesIO
 from typing import Literal
 
@@ -50,8 +51,36 @@ def generate_license_pdf(
     return buffer.read()
 
 
-def upload_pdf_to_dbx(pdf_bytes: bytes, license_id: str) -> None:
-    dbx = dropbox.Dropbox(settings.DROPBOX_TOKEN)
+@lru_cache(maxsize=1)
+def get_dropbox_client() -> dropbox.Dropbox:
+    """Return a cached Dropbox client.
+
+    With DROPBOX_REFRESH_TOKEN set, the SDK exchanges it for a fresh access
+    token whenever the current one is missing or expired, so uploads keep
+    working past the ~4h lifetime of short-lived "sl." tokens.
+    """
+    if settings.DROPBOX_REFRESH_TOKEN:
+        if not (settings.DROPBOX_APP_KEY and settings.DROPBOX_APP_SECRET):
+            raise RuntimeError(
+                "DROPBOX_REFRESH_TOKEN requires DROPBOX_APP_KEY and DROPBOX_APP_SECRET"
+            )
+        return dropbox.Dropbox(
+            oauth2_refresh_token=settings.DROPBOX_REFRESH_TOKEN,
+            app_key=settings.DROPBOX_APP_KEY,
+            app_secret=settings.DROPBOX_APP_SECRET,
+        )
+
+    if settings.DROPBOX_TOKEN:
+        return dropbox.Dropbox(settings.DROPBOX_TOKEN)
+
+    raise RuntimeError(
+        "Dropbox is not configured: set DROPBOX_REFRESH_TOKEN, DROPBOX_APP_KEY "
+        "and DROPBOX_APP_SECRET"
+    )
+
+
+def upload_pdf_to_dbx(pdf_bytes: bytes, license_id: str) -> str:
+    dbx = get_dropbox_client()
     FILE_PATH = f"/{license_id}.pdf"
     dbx.files_upload(pdf_bytes, FILE_PATH, mode=files.WriteMode.overwrite)
 
