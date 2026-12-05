@@ -40,6 +40,26 @@ DROPBOX_REFRESH_TOKEN=...
 Get the refresh token once with `python get_dropbox_refresh_token.py`.
 `DROPBOX_TOKEN` (a plain access token) still works as a fallback but will expire.
 
+## Server-to-server calls
+
+`POST /purchase` accepts either a logged-in buyer's Supabase token
+(`Authorization: Bearer <token>`) or, for calls from the store's own server
+such as its Stripe webhook, a shared secret:
+
+```
+X-Internal-Key: <CONTRACT_HANDLER_SECRET>
+```
+
+Set `CONTRACT_HANDLER_SECRET` to the same long random value (for example
+`openssl rand -hex 32`) in this project's and the store's Vercel environment
+variables. If it is empty, secret auth is off. A wrong key returns 401 and never
+falls back to the user token. Other endpoints still require a user token.
+
+The store sends `{"beat_id": "...", "purchase_id": "..."}`; both are optional
+and not used by the license yet.
+
+Run the tests with `pip install pytest && pytest`.
+
 ## Running Locally
 
 Start the development server on http://0.0.0.0:5001

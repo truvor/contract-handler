@@ -1,13 +1,17 @@
+import hmac
 from functools import lru_cache
+from typing import Optional
 
 import httpx
 import jwt
-from fastapi import Depends, HTTPException
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi import Depends, HTTPException, Security
+from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 
 from config import settings
 
 security = HTTPBearer()
+optional_bearer = HTTPBearer(auto_error=False)
+internal_key_header = APIKeyHeader(name="X-Internal-Key", auto_error=False)
 
 SUPABASE_ISSUER = f"https://{settings.SUPABASE_PROJECT_ID}.supabase.co/auth/v1"
 JWKS_URL = f"{SUPABASE_ISSUER}/.well-known/jwks.json"
@@ -24,8 +28,10 @@ def get_jwks():
 def verify_jwt(
     credentials: HTTPAuthorizationCredentials = Depends(security),
 ):
-    token = credentials.credentials
+    return decode_supabase_jwt(credentials.credentials)
 
+
+def decode_supabase_jwt(token: str) -> dict:
     try:
         unverified_header = jwt.get_unverified_header(token)
         kid = unverified_header.get("kid")
@@ -51,3 +57,31 @@ def verify_jwt(
     except jwt.InvalidTokenError as err:
         print(err)
         raise HTTPException(status_code=401, detail="Invalid token")
+
+
+def is_valid_internal_key(provided: str) -> bool:
+    expected = settings.CONTRACT_HANDLER_SECRET
+    if not expected or not provided:
+        return False
+    return hmac.compare_digest(provided.encode(), expected.encode())
+
+
+def verify_user_or_internal(
+    internal_key: Optional[str] = Security(internal_key_header),
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(optional_bearer),
+) -> dict:
+    """Accept a server-to-server secret or a Supabase user token.
+
+    If X-Internal-Key is sent it must match; a wrong key never falls back
+    to the user token.
+    """
+    if internal_key is not None:
+        if is_valid_internal_key(internal_key):
+            return {"caller": "internal"}
+        raise HTTPException(status_code=401, detail="Invalid internal key")
+
+    if credentials is None:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+
+    payload = decode_supabase_jwt(credentials.credentials)
+    return {"caller": "user", "claims": payload}

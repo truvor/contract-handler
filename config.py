@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     items_per_user: int = 50
     SUPABASE_PROJECT_ID: str = ""
     ALGORITHM: str = ""
+    # Shared secret for server-to-server calls (the store's Stripe webhook).
+    # Sent in the X-Internal-Key header. Empty disables secret auth.
+    CONTRACT_HANDLER_SECRET: str = ""
 
     model_config = SettingsConfigDict(env_file=".env")
 

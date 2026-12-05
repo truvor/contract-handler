@@ -1,9 +1,11 @@
 from pathlib import Path
+from typing import Optional
 
 from fastapi import Depends, FastAPI
 from fastapi.responses import StreamingResponse
+from pydantic import BaseModel
 
-from auth import verify_jwt
+from auth import verify_jwt, verify_user_or_internal
 from config import settings
 from utils import (
     generate_license_pdf,
@@ -21,8 +23,14 @@ app = FastAPI(
 )
 
 
-@app.post("/purchase", dependencies=[Depends(verify_jwt)])
-async def purchase_license():
+class PurchaseRequest(BaseModel):
+    # Sent by the store; not used for the license yet.
+    beat_id: Optional[str] = None
+    purchase_id: Optional[str] = None
+
+
+@app.post("/purchase", dependencies=[Depends(verify_user_or_internal)])
+async def purchase_license(body: Optional[PurchaseRequest] = None):
     license_id = "34"
     pdf_bytes = generate_license_pdf(license_id, legal_name="John", storage="local")
     pdf_url = upload_pdf_to_dbx(pdf_bytes, license_id)
