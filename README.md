@@ -58,8 +58,6 @@ falls back to the user token. Other endpoints still require a user token.
 The store sends `{"beat_id": "...", "purchase_id": "..."}`; both are optional
 and not used by the license yet.
 
-Run the tests with `pip install pytest && pytest`.
-
 ## Running Locally
 
 Start the development server on http://0.0.0.0:5001
