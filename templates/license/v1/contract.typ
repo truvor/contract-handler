@@ -19,6 +19,8 @@
 #let lim = disp.limits
 #let excl = lic.is_exclusive
 #let files = disp.files.join(", ", last: " and ")
+// "the State of New York", but "New York County, New York" stays as written.
+#let venue = if licensor.venue.starts-with("State of ") { "the " + licensor.venue } else { licensor.venue }
 
 #set document(
   title: "Beat License Agreement " + disp.contract_number,
@@ -168,7 +170,7 @@ If the Licensee breaches this Agreement, the Licensor may give written notice, a
 The Beat is a digital good delivered after payment. Because the files are delivered at once, payments are not refundable except where the law requires a refund.
 
 = Governing law and venue
-This Agreement is governed by the laws of the #licensor.governing_law, without regard to its conflict-of-laws rules. Any dispute will be resolved in the state or federal courts located in #licensor.venue, and both parties consent to those courts.
+This Agreement is governed by the laws of the #licensor.governing_law, without regard to its conflict-of-laws rules. Any dispute will be resolved in the state or federal courts located in #venue, and both parties consent to those courts.
 
 = Assignment
 The Licensee may not assign or transfer this Agreement without the Licensor's written consent. The Licensor may assign this Agreement.

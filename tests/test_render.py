@@ -126,3 +126,10 @@ def test_template_previews_without_inputs():
         ignore_system_fonts=True,
     )
     assert "Jordan Rivera" in pdf_text(pdf)
+
+
+def test_state_venue_reads_the_state():
+    text = pdf_text(render_contract(contract("basic", license__licensor__venue="State of New York")))
+    assert "courts located in the State of New York" in text
+    county = pdf_text(render_contract(contract("basic")))
+    assert "courts located in New York County, New York" in county
