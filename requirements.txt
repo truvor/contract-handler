@@ -7,3 +7,5 @@ dropbox
 PyJWT
 cryptography
 reportlab
+typst==0.15.2
+fonttools
