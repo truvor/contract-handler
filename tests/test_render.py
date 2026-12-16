@@ -47,8 +47,9 @@ def test_golden_text(name, update_golden):
 
 @pytest.mark.parametrize("name", PAYLOADS)
 def test_render_is_byte_identical(name):
-    data = contract(name)
-    assert render_contract(data) == render_contract(data)
+    first = render_contract(contract(name))
+    second = render_contract(contract(name))
+    assert first == second
 
 
 @pytest.mark.parametrize("name", PAYLOADS)
