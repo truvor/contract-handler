@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "purchase_id": "9a3e5c71-2b4d-4f6a-8c1e-7d5b3a9f0e22",
+  "order_number": 43,
+  "purchased_at": "2026-12-16T15:30:00Z",
+  "stripe_session_id": "cs_test_sample_exclusive",
+  "buyer": {
+    "legal_name": "Zoë Núñez",
+    "email": "zoe@example.com"
+  },
+  "beat": {
+    "id": "12",
+    "title": "Midnight Run"
+  },
+  "license": {
+    "tier_id": "4c8e2a90-6f1b-4d3c-b5a7-9e0f1d2c3b84",
+    "tier_slug": "exclusive",
+    "name": "Exclusive Rights",
+    "price_cents": 29999,
+    "price_paid_cents": 29999,
+    "currency": "usd",
+    "is_exclusive": true,
+    "deliverables": [
+      "mp3",
+      "wav",
+      "stems"
+    ],
+    "audio_tags": 0,
+    "distribution_copies_limit": null,
+    "paid_audio_streams_limit": null,
+    "free_downloads_limit": null,
+    "music_videos_limit": null,
+    "monetized_video_streams_limit": null,
+    "radio_stations_limit": null,
+    "for_profit_performances_limit": null,
+    "sync_allowed": true,
+    "producer_publishing_pct": 50,
+    "credit_required": true,
+    "credit_format": "Prod. by {producer_alias}",
+    "term_months": null,
+    "buyer_content_id_allowed": true,
+    "contract_template": "exclusive",
+    "contract_template_version": "v1",
+    "licensor": {
+      "name": "Quodis Beats",
+      "governing_law": "State of New York",
+      "venue": "New York County, New York"
+    }
+  },
+  "acceptance": {
+    "accepted_at": "2026-12-16T15:28:41Z",
+    "terms_version": "v1"
+  }
+}

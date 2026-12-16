@@ -1,0 +1,88 @@
+{
+  "data": {
+    "acceptance": {
+      "accepted_at": "2026-12-16T15:28:41Z",
+      "terms_version": "v1"
+    },
+    "beat": {
+      "id": "12",
+      "title": "Midnight Run"
+    },
+    "buyer": {
+      "country": null,
+      "email": "zoe@example.com",
+      "legal_name": "Zoë Núñez"
+    },
+    "contract_number": "QB-2026-000043",
+    "license": {
+      "active": null,
+      "audio_tags": 0,
+      "buyer_content_id_allowed": true,
+      "contract_template": "exclusive",
+      "contract_template_version": "v1",
+      "credit_format": "Prod. by {producer_alias}",
+      "credit_required": true,
+      "currency": "usd",
+      "deliverables": [
+        "mp3",
+        "wav",
+        "stems"
+      ],
+      "distribution_copies_limit": null,
+      "for_profit_performances_limit": null,
+      "free_downloads_limit": null,
+      "is_exclusive": true,
+      "licensor": {
+        "email": null,
+        "governing_law": "State of New York",
+        "legal_name": null,
+        "name": "Quodis Beats",
+        "venue": "New York County, New York"
+      },
+      "monetized_video_streams_limit": null,
+      "music_videos_limit": null,
+      "name": "Exclusive Rights",
+      "paid_audio_streams_limit": null,
+      "price_cents": 29999,
+      "price_paid_cents": 29999,
+      "producer_publishing_pct": 50,
+      "radio_stations_limit": null,
+      "sort_order": null,
+      "summary": null,
+      "sync_allowed": true,
+      "term_months": null,
+      "tier_id": "4c8e2a90-6f1b-4d3c-b5a7-9e0f1d2c3b84",
+      "tier_slug": "exclusive"
+    },
+    "order_number": 43,
+    "purchase_id": "9a3e5c71-2b4d-4f6a-8c1e-7d5b3a9f0e22",
+    "purchased_at": "2026-12-16T15:30:00Z",
+    "schema_version": 1,
+    "stripe_session_id": "cs_test_sample_exclusive"
+  },
+  "display": {
+    "accepted_at": "2026-12-16 15:28:41 UTC",
+    "buyer_publishing_pct": 50,
+    "contract_date": "December 16, 2026",
+    "contract_number": "QB-2026-000043",
+    "credit_line": "Prod. by Quodis Beats",
+    "files": [
+      "MP3",
+      "WAV",
+      "Trackout stems (zip)"
+    ],
+    "licensor": "Quodis Beats",
+    "limits": {
+      "distribution_copies": "Unlimited",
+      "for_profit_performances": "Unlimited",
+      "free_downloads": "Unlimited",
+      "monetized_video_streams": "Unlimited",
+      "music_videos": "Unlimited",
+      "paid_audio_streams": "Unlimited",
+      "radio_stations": "Unlimited"
+    },
+    "price_paid": "$299.99",
+    "term": "No expiry",
+    "term_end": null
+  }
+}

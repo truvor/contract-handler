@@ -1,0 +1,84 @@
+{
+  "data": {
+    "acceptance": {
+      "accepted_at": "2026-12-16T15:28:41Z",
+      "terms_version": "v1"
+    },
+    "beat": {
+      "id": "12",
+      "title": "Midnight Run"
+    },
+    "buyer": {
+      "country": null,
+      "email": "jordan@example.com",
+      "legal_name": "Jordan Rivera"
+    },
+    "contract_number": "QB-2026-000042",
+    "license": {
+      "active": null,
+      "audio_tags": 0,
+      "buyer_content_id_allowed": false,
+      "contract_template": "non_exclusive",
+      "contract_template_version": "v1",
+      "credit_format": "Prod. by {producer_alias}",
+      "credit_required": true,
+      "currency": "usd",
+      "deliverables": [
+        "mp3"
+      ],
+      "distribution_copies_limit": 2500,
+      "for_profit_performances_limit": 0,
+      "free_downloads_limit": null,
+      "is_exclusive": false,
+      "licensor": {
+        "email": null,
+        "governing_law": "State of New York",
+        "legal_name": null,
+        "name": "Quodis Beats",
+        "venue": "New York County, New York"
+      },
+      "monetized_video_streams_limit": 50000,
+      "music_videos_limit": 1,
+      "name": "Basic (MP3 Lease)",
+      "paid_audio_streams_limit": 50000,
+      "price_cents": 2999,
+      "price_paid_cents": 2999,
+      "producer_publishing_pct": 50,
+      "radio_stations_limit": 0,
+      "sort_order": null,
+      "summary": null,
+      "sync_allowed": false,
+      "term_months": 24,
+      "tier_id": "0b7d1f6e-3c2a-4e5f-9a8b-1d2c3e4f5a61",
+      "tier_slug": "basic"
+    },
+    "order_number": 42,
+    "purchase_id": "6f1c2a52-9d0e-4b8a-a1f4-2c7d9e3b5a10",
+    "purchased_at": "2026-12-16T15:30:00Z",
+    "schema_version": 1,
+    "stripe_session_id": "cs_test_sample_basic"
+  },
+  "display": {
+    "accepted_at": "2026-12-16 15:28:41 UTC",
+    "buyer_publishing_pct": 50,
+    "contract_date": "December 16, 2026",
+    "contract_number": "QB-2026-000042",
+    "credit_line": "Prod. by Quodis Beats",
+    "files": [
+      "MP3"
+    ],
+    "licensor": "Quodis Beats",
+    "limits": {
+      "distribution_copies": "2,500",
+      "for_profit_performances": "Non-profit only",
+      "free_downloads": "Unlimited",
+      "monetized_video_streams": "50,000",
+      "music_videos": "1",
+      "paid_audio_streams": "50,000",
+      "radio_stations": "Not permitted"
+    },
+    "price_paid": "$29.99",
+    "term": "24 months",
+    "term_end": "December 16, 2028"
+  }
+}
