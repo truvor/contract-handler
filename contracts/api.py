@@ -72,8 +72,8 @@ def create_contract(data: ContractData, storage: Annotated[ContractStorage, Depe
     except (UnsupportedCharacters, UnknownTemplateVersion) as err:
         logger.warning("contract %s rejected: %s", data.purchase_id, type(err).__name__)
         return _render_error(err)
-    except StorageError as err:
-        logger.error("contract %s storage failed: %s", data.purchase_id, err)
+    except StorageError:
+        logger.exception("contract %s storage failed", data.purchase_id)
         return JSONResponse(status_code=502, content={"code": "storage_error"})
     return ContractResponse(
         contract_number=data.contract_number,
