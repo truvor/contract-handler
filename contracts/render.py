@@ -93,7 +93,10 @@ def _format_limit(value: int | None) -> str:
     return f"{value:,}"
 
 
-def build_context(data: ContractData) -> dict[str, Any]:
+SAMPLE_CONTRACT_NUMBER = "QB-SAMPLE"
+
+
+def build_context(data: ContractData, *, sample: bool = False) -> dict[str, Any]:
     """Everything the template reads: the payload plus preformatted values."""
     lic = data.license
     term_end = (
@@ -104,7 +107,7 @@ def build_context(data: ContractData) -> dict[str, Any]:
     return {
         "data": json.loads(data.model_dump_json()),
         "display": {
-            "contract_number": data.contract_number,
+            "contract_number": SAMPLE_CONTRACT_NUMBER if sample else data.contract_number,
             "contract_date": _format_date(data.contract_date),
             "accepted_at": data.acceptance.accepted_at.astimezone(timezone.utc).strftime(
                 "%Y-%m-%d %H:%M:%S UTC"
@@ -142,7 +145,7 @@ def template_path(version: str) -> Path:
 def render_contract(data: ContractData, *, sample: bool = False) -> bytes:
     path = template_path(data.license.contract_template_version)
     check_characters(data)
-    context = build_context(data)
+    context = build_context(data, sample=sample)
     return typst.compile(
         str(path),
         root=str(TEMPLATES_DIR),

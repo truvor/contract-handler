@@ -58,6 +58,66 @@ falls back to the user token. Other endpoints still require a user token.
 The store sends `{"beat_id": "...", "purchase_id": "..."}`; both are optional
 and not used by the license yet.
 
+## Contracts
+
+The store calls these endpoints from its server. Both accept only
+`X-Internal-Key: <CONTRACT_HANDLER_SECRET>`; a Supabase user token gets 401.
+
+### `POST /contracts`
+
+Renders a purchase's contract, stores it privately and returns where it is.
+The body is the contract payload (`contracts/models.py` `ContractData`, samples in
+`tests/payloads/basic.json` and `tests/payloads/exclusive.json`). Unknown fields and
+datetimes without a time zone return 422.
+
+The call is idempotent per purchase: if the file already exists it is returned
+with `created: false` and nothing is rendered again.
+
+```json
+{
+  "contract_number": "QB-2026-000042",
+  "pdf_pathname": "contracts/<purchase_id>/QB-2026-000042-v1.pdf",
+  "sha256": "<hex>",
+  "size": 48213,
+  "template_version": "v1",
+  "created": true
+}
+```
+
+Errors:
+
+| Status | Body | Meaning |
+|---|---|---|
+| 401 | | Missing or wrong internal key |
+| 422 | `{"code": "unsupported_characters", "field": "buyer.legal_name"}` | Ask the buyer for a Latin spelling |
+| 422 | `{"code": "unknown_template_version"}` | No template for `license.contract_template_version` |
+| 422 | pydantic details | Malformed payload |
+| 502 | `{"code": "storage_error"}` | Blob failed; the store's webhook should fail so Stripe retries |
+
+Logs carry the purchase id and error code only, never the buyer's name or email.
+
+### `POST /contracts/preview`
+
+Returns a sample contract PDF for one tier, with a SAMPLE watermark and contract
+number `QB-SAMPLE`. Nothing is stored. `license` and `beat` are required;
+`buyer`, `acceptance`, `order_number` and `purchased_at` are optional and default to
+fixed sample values, so the same body always gives the same bytes. The response is
+`application/pdf`, `Content-Disposition: inline; filename="sample-<tier_slug>.pdf"`,
+`Cache-Control: private, max-age=0`.
+
+### Private Blob storage
+
+Contracts go to the store's private Vercel Blob store (`quodis-beats-private`) at
+`contracts/<purchase_id>/<contract_number>-<template_version>.pdf`, and are never
+overwritten. The store signs download URLs; this service only writes and reads.
+
+To set it up, open the Blob store in the Vercel dashboard (Storage) and connect it
+to the contract-handler project. That adds `BLOB_STORE_ID`, and the SDK signs in
+with the project's OIDC token, so no secret is needed on Vercel. Locally, set
+`BLOB_READ_WRITE_TOKEN` in `.env` (from the store's settings) to use the real store;
+tests use in-memory storage, and the one Blob round-trip test is skipped without
+that token.
+
 ## Running Locally
 
 Start the development server on http://0.0.0.0:5001
