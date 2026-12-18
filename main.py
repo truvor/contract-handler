@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from auth import verify_jwt, verify_user_or_internal
 from config import settings
+from contracts.api import router as contracts_router
 from utils import (
     generate_license_pdf,
     iter_file,
@@ -21,6 +22,7 @@ app = FastAPI(
     description="Vercel + FastAPI",
     version="1.0.0",
 )
+app.include_router(contracts_router)
 
 
 class PurchaseRequest(BaseModel):

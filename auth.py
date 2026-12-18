@@ -66,6 +66,19 @@ def is_valid_internal_key(provided: str) -> bool:
     return hmac.compare_digest(provided.encode(), expected.encode())
 
 
+def verify_internal(
+    internal_key: Optional[str] = Security(internal_key_header),
+) -> dict:
+    """Accept only the server-to-server secret.
+
+    Used for contract endpoints, so a buyer's Supabase token can never mint a
+    contract with arbitrary terms.
+    """
+    if internal_key is None or not is_valid_internal_key(internal_key):
+        raise HTTPException(status_code=401, detail="Invalid internal key")
+    return {"caller": "internal"}
+
+
 def verify_user_or_internal(
     internal_key: Optional[str] = Security(internal_key_header),
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(optional_bearer),

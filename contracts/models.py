@@ -133,3 +133,36 @@ class ContractData(_Model):
     @property
     def contract_date(self) -> date:
         return self.purchased_at.date()
+
+
+SAMPLE_PURCHASE_ID = UUID("00000000-0000-0000-0000-000000000000")
+SAMPLE_PURCHASED_AT = "2026-01-01T12:00:00+00:00"
+
+
+class ContractPreviewRequest(_Model):
+    """A sample contract for one tier. Missing parts are filled with fixed sample values."""
+
+    license: LicenseTerms
+    beat: Beat
+    buyer: Buyer | None = None
+    acceptance: Acceptance | None = None
+    order_number: PositiveInt | None = None
+    purchased_at: AwareDatetime | None = None
+
+    def to_contract(self) -> ContractData:
+        purchased_at = self.purchased_at or SAMPLE_PURCHASED_AT
+        return ContractData.model_validate(
+            {
+                "purchase_id": SAMPLE_PURCHASE_ID,
+                "order_number": self.order_number or 1,
+                "purchased_at": purchased_at,
+                "buyer": self.buyer or {"legal_name": "Sample Buyer", "email": "buyer@example.com"},
+                "beat": self.beat,
+                "license": self.license,
+                "acceptance": self.acceptance
+                or {
+                    "accepted_at": purchased_at,
+                    "terms_version": self.license.contract_template_version,
+                },
+            }
+        )

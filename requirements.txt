@@ -9,3 +9,4 @@ cryptography
 reportlab
 typst==0.15.2
 fonttools
+vercel-blob>=0.6.5,<0.7
