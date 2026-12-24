@@ -42,9 +42,8 @@ Get the refresh token once with `python get_dropbox_refresh_token.py`.
 
 ## Server-to-server calls
 
-`POST /purchase` accepts either a logged-in buyer's Supabase token
-(`Authorization: Bearer <token>`) or, for calls from the store's own server
-such as its Stripe webhook, a shared secret:
+The store's server (for example its Stripe webhook) calls the contract endpoints below with
+a shared secret:
 
 ```
 X-Internal-Key: <CONTRACT_HANDLER_SECRET>
@@ -52,11 +51,8 @@ X-Internal-Key: <CONTRACT_HANDLER_SECRET>
 
 Set `CONTRACT_HANDLER_SECRET` to the same long random value (for example
 `openssl rand -hex 32`) in this project's and the store's Vercel environment
-variables. If it is empty, secret auth is off. A wrong key returns 401 and never
-falls back to the user token. Other endpoints still require a user token.
-
-The store sends `{"beat_id": "...", "purchase_id": "..."}`; both are optional
-and not used by the license yet.
+variables. If it is empty, every call gets 401. `GET /audio/{id}` takes a Supabase user token
+instead.
 
 ## Contracts
 

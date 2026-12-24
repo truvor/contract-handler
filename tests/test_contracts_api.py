@@ -164,3 +164,7 @@ def test_preview_requires_license(client):
     body = preview_body()
     del body["license"]
     assert client.post("/contracts/preview", json=body, headers=HEADERS).status_code == 422
+
+
+def test_legacy_purchase_is_gone(client):
+    assert client.post("/purchase", headers={"X-Internal-Key": "x"}).status_code == 404
