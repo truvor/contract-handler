@@ -1,19 +1,12 @@
 from pathlib import Path
-from typing import Optional
 
 from fastapi import Depends, FastAPI
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
 
-from auth import verify_jwt, verify_user_or_internal
+from auth import verify_jwt
 from config import settings
 from contracts.api import router as contracts_router
-from utils import (
-    generate_license_pdf,
-    iter_file,
-    stream_remote_audio,
-    upload_pdf_to_dbx,
-)
+from utils import iter_file, stream_remote_audio
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -23,20 +16,6 @@ app = FastAPI(
     version="1.0.0",
 )
 app.include_router(contracts_router)
-
-
-class PurchaseRequest(BaseModel):
-    # Sent by the store; not used for the license yet.
-    beat_id: Optional[str] = None
-    purchase_id: Optional[str] = None
-
-
-@app.post("/purchase", dependencies=[Depends(verify_user_or_internal)])
-async def purchase_license(body: Optional[PurchaseRequest] = None):
-    license_id = "34"
-    pdf_bytes = generate_license_pdf(license_id, legal_name="John", storage="local")
-    pdf_url = upload_pdf_to_dbx(pdf_bytes, license_id)
-    return {"license_id": license_id, "pdf_url": pdf_url}
 
 
 @app.get("/licenses/{license_id}/download", dependencies=[Depends(verify_jwt)])
