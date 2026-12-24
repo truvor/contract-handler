@@ -24,22 +24,6 @@ Or, if using [uv](https://docs.astral.sh/uv/):
 uv sync
 ```
 
-
-## Dropbox credentials
-
-License PDFs are uploaded to Dropbox. Short-lived `sl.` access tokens expire
-after about 4 hours, so the app uses a refresh token instead. Set these in
-`.env` and in the Vercel project's environment variables:
-
-```
-DROPBOX_APP_KEY=...
-DROPBOX_APP_SECRET=...
-DROPBOX_REFRESH_TOKEN=...
-```
-
-Get the refresh token once with `python get_dropbox_refresh_token.py`.
-`DROPBOX_TOKEN` (a plain access token) still works as a fallback but will expire.
-
 ## Server-to-server calls
 
 The store's server (for example its Stripe webhook) calls the contract endpoints below with
