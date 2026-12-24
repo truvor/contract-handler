@@ -1,12 +1,8 @@
-# FastAPI Starter
+# contract-handler
 
-Deploy your [FastAPI](https://fastapi.tiangolo.com/) project to Vercel with zero configuration.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/vercel/tree/main/examples/fastapi&template=fastapi)
-
-_Live Example: https://vercel-plus-fastapi.vercel.app/_
-
-Visit the [FastAPI documentation](https://fastapi.tiangolo.com/) to learn more.
+FastAPI service that renders the license contract for each
+[Quodis Beats](https://github.com/truvor/quodis-beats) purchase as a PDF and stores it privately.
+See [Contracts](#contracts) for the endpoints.
 
 ## Getting Started
 
@@ -120,5 +116,3 @@ vercel --prod
 ```
 
 Or `git push` to your repository with our [git integration](https://vercel.com/docs/deployments/git).
-
-To view the source code for this template, [visit the example repository](https://github.com/vercel/vercel/tree/main/examples/fastapi).

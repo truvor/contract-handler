@@ -7,8 +7,8 @@ from contracts.api import router as contracts_router
 from utils import stream_remote_audio
 
 app = FastAPI(
-    title="Vercel + FastAPI",
-    description="Vercel + FastAPI",
+    title="contract-handler",
+    description="Renders and stores Quodis Beats license contracts",
     version="1.0.0",
 )
 app.include_router(contracts_router)
