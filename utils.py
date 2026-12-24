@@ -5,20 +5,10 @@ from typing import Literal
 import dropbox
 import httpx
 from dropbox import files
-from pydantic.types import FilePath
 from reportlab.lib.pagesizes import LETTER
 from reportlab.pdfgen import canvas
 
 from config import settings
-
-
-def iter_file(file_path: FilePath, chunk_size=1024 * 1024):
-    if not file_path.is_file():
-        raise FileNotFoundError(f"File not found: {file_path}")
-
-    with open(file_path, "rb") as f:
-        while chunk := f.read(chunk_size):
-            yield chunk
 
 
 async def stream_remote_audio(url):
