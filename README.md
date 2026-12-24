@@ -1,12 +1,8 @@
-# FastAPI Starter
+# contract-handler
 
-Deploy your [FastAPI](https://fastapi.tiangolo.com/) project to Vercel with zero configuration.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/vercel/tree/main/examples/fastapi&template=fastapi)
-
-_Live Example: https://vercel-plus-fastapi.vercel.app/_
-
-Visit the [FastAPI documentation](https://fastapi.tiangolo.com/) to learn more.
+FastAPI service that renders the license contract for each
+[Quodis Beats](https://github.com/truvor/quodis-beats) purchase as a PDF and stores it privately.
+See [Contracts](#contracts) for the endpoints.
 
 ## Getting Started
 
@@ -24,27 +20,10 @@ Or, if using [uv](https://docs.astral.sh/uv/):
 uv sync
 ```
 
-
-## Dropbox credentials
-
-License PDFs are uploaded to Dropbox. Short-lived `sl.` access tokens expire
-after about 4 hours, so the app uses a refresh token instead. Set these in
-`.env` and in the Vercel project's environment variables:
-
-```
-DROPBOX_APP_KEY=...
-DROPBOX_APP_SECRET=...
-DROPBOX_REFRESH_TOKEN=...
-```
-
-Get the refresh token once with `python get_dropbox_refresh_token.py`.
-`DROPBOX_TOKEN` (a plain access token) still works as a fallback but will expire.
-
 ## Server-to-server calls
 
-`POST /purchase` accepts either a logged-in buyer's Supabase token
-(`Authorization: Bearer <token>`) or, for calls from the store's own server
-such as its Stripe webhook, a shared secret:
+The store's server (for example its Stripe webhook) calls the contract endpoints below with
+a shared secret:
 
 ```
 X-Internal-Key: <CONTRACT_HANDLER_SECRET>
@@ -52,11 +31,8 @@ X-Internal-Key: <CONTRACT_HANDLER_SECRET>
 
 Set `CONTRACT_HANDLER_SECRET` to the same long random value (for example
 `openssl rand -hex 32`) in this project's and the store's Vercel environment
-variables. If it is empty, secret auth is off. A wrong key returns 401 and never
-falls back to the user token. Other endpoints still require a user token.
-
-The store sends `{"beat_id": "...", "purchase_id": "..."}`; both are optional
-and not used by the license yet.
+variables. If it is empty, every call gets 401. `GET /audio/{id}` takes a Supabase user token
+instead.
 
 ## Contracts
 
@@ -140,5 +116,3 @@ vercel --prod
 ```
 
 Or `git push` to your repository with our [git integration](https://vercel.com/docs/deployments/git).
-
-To view the source code for this template, [visit the example repository](https://github.com/vercel/vercel/tree/main/examples/fastapi).

@@ -10,7 +10,6 @@ from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBea
 from config import settings
 
 security = HTTPBearer()
-optional_bearer = HTTPBearer(auto_error=False)
 internal_key_header = APIKeyHeader(name="X-Internal-Key", auto_error=False)
 
 SUPABASE_ISSUER = f"https://{settings.SUPABASE_PROJECT_ID}.supabase.co/auth/v1"
@@ -77,24 +76,3 @@ def verify_internal(
     if internal_key is None or not is_valid_internal_key(internal_key):
         raise HTTPException(status_code=401, detail="Invalid internal key")
     return {"caller": "internal"}
-
-
-def verify_user_or_internal(
-    internal_key: Optional[str] = Security(internal_key_header),
-    credentials: Optional[HTTPAuthorizationCredentials] = Depends(optional_bearer),
-) -> dict:
-    """Accept a server-to-server secret or a Supabase user token.
-
-    If X-Internal-Key is sent it must match; a wrong key never falls back
-    to the user token.
-    """
-    if internal_key is not None:
-        if is_valid_internal_key(internal_key):
-            return {"caller": "internal"}
-        raise HTTPException(status_code=401, detail="Invalid internal key")
-
-    if credentials is None:
-        raise HTTPException(status_code=401, detail="Not authenticated")
-
-    payload = decode_supabase_jwt(credentials.credentials)
-    return {"caller": "user", "claims": payload}
